@@ -438,6 +438,10 @@ select:focus-visible,
   transform: scale(1.04);
 }
 
+.play-btn svg[hidden] {
+  display: none;
+}
+
 .progress-wrap {
   flex: 1;
   min-width: 0;
@@ -661,6 +665,7 @@ select:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 14px;
+  scroll-margin-top: 120px;
 }
 
 .section-header-card {
@@ -713,6 +718,8 @@ select:focus-visible,
   align-items: center;
   gap: 5px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
@@ -1228,11 +1235,11 @@ kbd {
   .workspace {
     grid-template-columns: 1fr;
     padding: 12px 14px 86px;
-    gap: 16px;
+    gap: 14px;
   }
 
   .sheet-column {
-    position: static;
+    display: none;
   }
 
   .topbar {
@@ -1241,7 +1248,7 @@ kbd {
 
   .audio-console,
   .written-console {
-    top: 8px;
+    top: 0;
   }
 
   .mobile-bottom-bar {
@@ -1307,14 +1314,47 @@ kbd {
     gap: 8px;
   }
 
+  .module-switch {
+    order: 1;
+  }
+
+  .mode-switch {
+    order: 2;
+  }
+
   .paper-select-wrap {
+    order: 3;
     grid-column: 1 / -1;
+  }
+
+  #btnMistakes {
+    order: 4;
+  }
+
+  #btnHistory {
+    order: 5;
   }
 
   .paper-select {
     width: 100%;
     height: 38px;
-    font-size: 13px;
+    line-height: 36px;
+    font-size: 16px;
+  }
+
+  .speed-select {
+    font-size: 16px;
+  }
+
+  .essay-textarea {
+    font-size: 16px;
+  }
+
+  .inline-blank-select {
+    font-size: 14px;
+    height: 28px;
+    line-height: 26px;
+    vertical-align: middle;
   }
 
   .module-switch,
@@ -1339,23 +1379,17 @@ kbd {
 
   .audio-console,
   .written-console {
-    padding: 12px 14px;
+    padding: 10px 12px;
     border-radius: var(--radius-md);
   }
 
   .console-top {
-    margin-bottom: 10px;
-    gap: 8px;
+    margin-bottom: 8px;
+    gap: 6px;
   }
 
-  .console-meta {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .now-playing-label {
-    font-size: 12px;
-    max-width: 58%;
+  .audio-console .console-meta {
+    display: none;
   }
 
   .console-actions-right {
@@ -1365,16 +1399,20 @@ kbd {
 
   .player-row {
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   .play-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
 
-  .progress-wrap {
-    flex: 1 1 calc(100% - 52px);
+  .play-btn svg[hidden] {
+  display: none;
+}
+
+.progress-wrap {
+    flex: 1 1 calc(100% - 48px);
   }
 
   .speed-control,
@@ -1386,11 +1424,11 @@ kbd {
   .transcript-toggle-btn {
     width: 100%;
     justify-content: center;
+    height: 34px;
   }
 
   .section-jumps {
-    display: inline-flex;
-    gap: 4px;
+    display: none;
   }
 
   .written-nav-tabs {
@@ -1455,8 +1493,18 @@ kbd {
     width: 100%;
   }
 
+  .group-title {
+    font-size: 12.5px;
+  }
+
+  .match-letters-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
   .match-letter-btn {
-    width: 38px;
+    width: 100%;
     height: 38px;
   }
 }
@@ -1653,8 +1701,8 @@ kbd {
             </svg>
           </div>
           <div class="brand-text">
-            <span class="brand-title">CET-4 听力模拟考场</span>
-            <span class="brand-sub">大学英语四级历年真题全真系统</span>
+            <span class="brand-title">CET-4 四级模拟考场</span>
+            <span class="brand-sub">大学英语四级历年真题与全真模拟系统</span>
           </div>
         </div>
 
@@ -8205,9 +8253,33 @@ if (el.btnMobileSubmit) {
 }
 if (el.btnMobileSheet) {
   el.btnMobileSheet.addEventListener('click', () => {
-    el.sheetColumn?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.modalTitle.textContent = '答题卡';
+    el.modalBody.innerHTML = el.sheetGrid.innerHTML;
+    el.drawerBackdrop.hidden = false;
   });
 }
+
+el.modalBody.addEventListener('click', (e) => {
+  const bubble = e.target.closest('[data-scroll-q]');
+  if (bubble) {
+    el.drawerBackdrop.hidden = true;
+    scrollToQuestion(Number(bubble.dataset.scrollQ));
+    return;
+  }
+  const wBubble = e.target.closest('[data-scroll-wq]');
+  if (wBubble) {
+    el.drawerBackdrop.hidden = true;
+    const target = document.getElementById(`wquestion-${wBubble.dataset.scrollWq}`);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const jumpBtn = e.target.closest('[data-wjump-sheet]');
+  if (jumpBtn) {
+    el.drawerBackdrop.hidden = true;
+    const target = document.getElementById(jumpBtn.dataset.wjumpSheet);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
 el.btnResetExam.addEventListener('click', () => {
   if (window.confirm('确定清空当前试卷的作答记录吗？')) {
     resetCurrentPaper();
