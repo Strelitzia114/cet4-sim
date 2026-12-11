@@ -267,6 +267,8 @@ select:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Audio Console */
@@ -295,6 +297,8 @@ select:focus-visible,
   border-radius: var(--radius-lg);
   padding: 14px 20px;
   box-shadow: var(--shadow-md);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .written-console-top {
@@ -1214,37 +1218,246 @@ kbd {
   margin-bottom: 6px;
 }
 
+/* Mobile Bottom Bar (hidden on desktop) */
+.mobile-bottom-bar {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .workspace {
     grid-template-columns: 1fr;
-    padding: 16px;
+    padding: 12px 14px 86px;
+    gap: 16px;
   }
 
   .sheet-column {
     position: static;
   }
 
-  .audio-console {
-    top: 66px;
+  .topbar {
+    position: static;
+  }
+
+  .audio-console,
+  .written-console {
+    top: 8px;
+  }
+
+  .mobile-bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(26, 29, 36, 0.08);
+  }
+
+  .mobile-sheet-btn {
+    flex: 1;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-submit-btn {
+    flex: 1.3;
+    height: 42px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 }
 
 @media (max-width: 640px) {
   .topbar-inner {
-    padding: 10px 16px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .paper-select-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .paper-select {
+    width: 100%;
+    height: 38px;
+    font-size: 13px;
+  }
+
+  .module-switch,
+  .mode-switch {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .module-btn,
+  .mode-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 6px;
+    font-size: 12.5px;
+  }
+
+  .nav-pill-btn {
+    justify-content: center;
+    height: 36px;
+    font-size: 12.5px;
+  }
+
+  .audio-console,
+  .written-console {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .console-top {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .console-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .now-playing-label {
+    font-size: 12px;
+    max-width: 58%;
+  }
+
+  .console-actions-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .player-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .play-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .progress-wrap {
+    flex: 1 1 calc(100% - 52px);
+  }
+
+  .speed-control,
+  .transcript-toggle-btn {
+    flex: 1;
+  }
+
+  .speed-select,
+  .transcript-toggle-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .section-jumps {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .written-nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .written-nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .written-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .question-card,
+  .written-card,
+  .reading-passage-box {
+    padding: 14px;
+    scroll-margin-top: 150px;
   }
 
   .options-grid {
     grid-template-columns: 1fr;
   }
 
-  .player-row {
-    flex-wrap: wrap;
+  .option-btn {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13.5px;
   }
 
-  .section-jumps {
-    display: none;
+  .result-banner {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .result-big-score {
+    font-size: 30px;
+  }
+
+  .result-breakdown {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .result-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .result-actions .btn-primary,
+  .result-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .match-letter-btn {
+    width: 38px;
+    height: 38px;
   }
 }
 
@@ -1636,7 +1849,7 @@ kbd {
       </div>
 
       <!-- Right Sidebar: Answer Sheet -->
-      <aside class="sheet-column" aria-label="答题卡">
+      <aside class="sheet-column" id="sheetColumn" aria-label="答题卡">
         <div class="sheet-card">
           <div class="sheet-header">
             <h2 class="sheet-title">答题卡</h2>
@@ -1666,6 +1879,16 @@ kbd {
         </div>
       </aside>
     </main>
+
+    <!-- Mobile Bottom Bar -->
+    <div class="mobile-bottom-bar" id="mobileBottomBar">
+      <button type="button" class="mobile-sheet-btn" id="btnMobileSheet">
+        <span id="mobileSheetProgress" class="tabular-nums">答题卡 0 / 25</span>
+      </button>
+      <button type="button" class="mobile-submit-btn" id="btnMobileSubmit">
+        交卷并查看解析
+      </button>
+    </div>
 
     <!-- Mistakes & History Drawer/Modal -->
     <div class="modal-backdrop" id="drawerBackdrop" hidden>
@@ -6317,14 +6540,16 @@ function getWrittenPaperById(paperId) {
 }
 
 /**
- * Dual-mode audio engine:
- * 1) Built-in Web Speech API (TTS) with speaker-differentiated pitch/voice + Web Audio exam chimes
- * 2) Optional user-uploaded local MP3/WAV audio file
+ * Multi-tier audio engine:
+ * 1) Custom user-uploaded local MP3/WAV file ('file')
+ * 2) Native Web Speech API (TTS) with mobile autoplay unlock & stall watchdog ('tts')
+ * 3) Automatic Online Cloud TTS (<audio> via Youdao dictvoice) fallback when
+ *    speechSynthesis is missing, has no voices, or errors on mobile/in-app browsers ('cloud')
  */
 class AudioEngine {
   constructor(callbacks = {}) {
     this.callbacks = callbacks;
-    this.mode = 'tts'; // 'tts' | 'file'
+    this.mode = 'tts'; // 'tts' | 'cloud' | 'file'
     this.queue = [];
     this.currentIndex = 0;
     this.isPlaying = false;
@@ -6332,15 +6557,24 @@ class AudioEngine {
 
     this.voices = [];
     this.audioEl = new Audio();
+    this.audioEl.preload = 'auto';
+    this.cloudEl = new Audio();
+    this.cloudEl.preload = 'auto';
     this.customUrl = null;
     this.audioCtx = null;
+    this._watchdog = null;
+    this._pauseTimer = null;
 
     this._initVoices();
     this._bindAudioEl();
+    this._bindCloudEl();
   }
 
   _initVoices() {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) {
+      this.mode = 'cloud';
+      return;
+    }
     const load = () => {
       const all = window.speechSynthesis.getVoices();
       this.voices = all.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
@@ -6359,6 +6593,25 @@ class AudioEngine {
       if (this.mode !== 'file') return;
       this.isPlaying = false;
       this.callbacks.onStateChange?.(false);
+    });
+  }
+
+  _bindCloudEl() {
+    this.cloudEl.addEventListener('ended', () => {
+      if (!this.isPlaying || this.mode !== 'cloud') return;
+      const prev = this.queue[this.currentIndex];
+      this.currentIndex += 1;
+      const pauseMs = prev && prev.type === 'question' ? 1100 : 350;
+      this._pauseTimer = setTimeout(() => {
+        if (this.isPlaying) this._playCloudCurrent();
+      }, pauseMs);
+    });
+
+    this.cloudEl.addEventListener('error', () => {
+      if (!this.isPlaying || this.mode !== 'cloud') return;
+      this.isPlaying = false;
+      this.callbacks.onStateChange?.(false);
+      this.callbacks.onError?.('在线语音加载失败，请检查网络或导入本地 MP3 音频');
     });
   }
 
@@ -6422,41 +6675,73 @@ class AudioEngine {
       URL.revokeObjectURL(this.customUrl);
       this.customUrl = null;
     }
-    this.mode = 'tts';
+    this.mode = 'speechSynthesis' in window ? 'tts' : 'cloud';
   }
 
   setRate(rate) {
     this.rate = Number(rate) || 1.0;
     this.audioEl.playbackRate = this.rate;
-    if (this.mode === 'tts' && this.isPlaying) {
+    this.cloudEl.playbackRate = this.rate;
+    if (this.isPlaying && this.mode === 'tts') {
       this._speakCurrent();
+    }
+  }
+
+  _clearTimers() {
+    if (this._watchdog) {
+      clearTimeout(this._watchdog);
+      this._watchdog = null;
+    }
+    if (this._pauseTimer) {
+      clearTimeout(this._pauseTimer);
+      this._pauseTimer = null;
     }
   }
 
   play() {
     if (this.mode === 'file') {
-      this.audioEl.play();
+      this.audioEl.play().catch(() => {
+        this.callbacks.onError?.('本地音频播放受阻，请再次点击播放');
+      });
       this.isPlaying = true;
       this.callbacks.onStateChange?.(true);
       return;
     }
-    if (!('speechSynthesis' in window)) {
-      alert('当前浏览器不支持语音合成，请导入本地 MP3 音频或更换 Chrome / Edge 浏览器。');
-      return;
-    }
+
     if (this.currentIndex >= this.queue.length) {
       this.currentIndex = 0;
     }
+
+    // Detect browsers without working Web Speech API (e.g. mobile WebViews, Safari without voices)
+    if (!('speechSynthesis' in window)) {
+      this.mode = 'cloud';
+    } else if (this.mode === 'tts' && !this.voices.length) {
+      // Refresh voice list; if still empty on mobile/Android WebView, use cloud audio
+      const refreshed = window.speechSynthesis.getVoices();
+      this.voices = refreshed.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+      if (!refreshed.length) {
+        this.mode = 'cloud';
+      }
+    }
+
     this.isPlaying = true;
     this.callbacks.onStateChange?.(true);
     this._playChimeIfNewSection();
-    this._speakCurrent();
+
+    if (this.mode === 'cloud') {
+      this._playCloudCurrent();
+    } else {
+      this._speakCurrent();
+    }
   }
 
   pause() {
     this.isPlaying = false;
+    this._clearTimers();
     if (this.mode === 'file') {
       this.audioEl.pause();
+    } else if (this.mode === 'cloud') {
+      this.cloudEl.pause();
     } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -6465,9 +6750,13 @@ class AudioEngine {
 
   stop() {
     this.isPlaying = false;
+    this._clearTimers();
     if (this.mode === 'file') {
       this.audioEl.pause();
       this.audioEl.currentTime = 0;
+    } else if (this.mode === 'cloud') {
+      this.cloudEl.pause();
+      this.cloudEl.currentTime = 0;
     } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -6485,8 +6774,12 @@ class AudioEngine {
     if (idx !== -1) {
       this.currentIndex = idx;
       this.callbacks.onQueueUpdate?.(this.currentIndex, this.queue.length, this.queue[idx]);
-      if (this.isPlaying) this._speakCurrent();
-      else this.play();
+      if (this.isPlaying) {
+        if (this.mode === 'cloud') this._playCloudCurrent();
+        else this._speakCurrent();
+      } else {
+        this.play();
+      }
     }
   }
 
@@ -6510,7 +6803,10 @@ class AudioEngine {
     const target = Math.min(this.queue.length - 1, Math.floor((clamped / 100) * this.queue.length));
     this.currentIndex = target;
     this.callbacks.onQueueUpdate?.(this.currentIndex, this.queue.length, this.queue[target]);
-    if (this.isPlaying) this._speakCurrent();
+    if (this.isPlaying) {
+      if (this.mode === 'cloud') this._playCloudCurrent();
+      else this._speakCurrent();
+    }
   }
 
   _playChimeIfNewSection() {
@@ -6522,6 +6818,9 @@ class AudioEngine {
         if (Ctx) this.audioCtx = new Ctx();
       }
       if (!this.audioCtx) return;
+      if (this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume();
+      }
       const now = this.audioCtx.currentTime;
       const osc = this.audioCtx.createOscillator();
       const gain = this.audioCtx.createGain();
@@ -6551,7 +6850,33 @@ class AudioEngine {
     return { voice: this.voices[0], pitch: 1.0 };
   }
 
+  _playCloudCurrent() {
+    this._clearTimers();
+    if (!this.isPlaying) return;
+    if (this.currentIndex >= this.queue.length) {
+      this.isPlaying = false;
+      this.callbacks.onStateChange?.(false);
+      this.callbacks.onQueueUpdate?.(this.queue.length, this.queue.length, null);
+      return;
+    }
+
+    const item = this.queue[this.currentIndex];
+    this.callbacks.onQueueUpdate?.(this.currentIndex, this.queue.length, item);
+
+    // type=2 US English, type=1 UK English (varied slightly by speaker)
+    const voiceType = item.speaker === 'Woman' ? 1 : 2;
+    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(item.text)}&type=${voiceType}`;
+    this.cloudEl.src = url;
+    this.cloudEl.playbackRate = this.rate;
+    this.cloudEl.play().catch(() => {
+      this.isPlaying = false;
+      this.callbacks.onStateChange?.(false);
+      this.callbacks.onError?.('浏览器拦截了自动播放，请点击播放按钮或导入本地 MP3');
+    });
+  }
+
   _speakCurrent() {
+    this._clearTimers();
     if (!this.isPlaying) return;
     if (this.currentIndex >= this.queue.length) {
       this.isPlaying = false;
@@ -6571,20 +6896,32 @@ class AudioEngine {
     if (voice) utter.voice = voice;
     utter.pitch = pitch;
 
-    utter.onend = () => {
-      if (!this.isPlaying) return;
+    let settled = false;
+    const advance = () => {
+      if (settled || !this.isPlaying) return;
+      settled = true;
+      this._clearTimers();
       this.currentIndex += 1;
       const pauseMs = item.type === 'question' ? 1200 : 380;
-      setTimeout(() => {
+      this._pauseTimer = setTimeout(() => {
         if (this.isPlaying) this._speakCurrent();
       }, pauseMs);
     };
 
+    utter.onend = advance;
+
     utter.onerror = () => {
-      if (!this.isPlaying) return;
-      this.isPlaying = false;
-      this.callbacks.onStateChange?.(false);
+      if (settled || !this.isPlaying) return;
+      settled = true;
+      this._clearTimers();
+      // Automatically switch to cloud audio fallback when native TTS fails
+      this.mode = 'cloud';
+      this._playCloudCurrent();
     };
+
+    // Watchdog for mobile Chrome/Android where speechSynthesis occasionally stalls without firing onend
+    const estMs = Math.max(8000, Math.round((item.text.length * 95) / this.rate) + 4000);
+    this._watchdog = setTimeout(advance, estMs);
 
     window.speechSynthesis.speak(utter);
   }
@@ -6683,6 +7020,10 @@ const el = {
   sheetGrid: document.getElementById('sheetGrid'),
   btnSubmitExam: document.getElementById('btnSubmitExam'),
   btnResetExam: document.getElementById('btnResetExam'),
+  btnMobileSheet: document.getElementById('btnMobileSheet'),
+  mobileSheetProgress: document.getElementById('mobileSheetProgress'),
+  btnMobileSubmit: document.getElementById('btnMobileSubmit'),
+  sheetColumn: document.getElementById('sheetColumn'),
   shortcutHint: document.querySelector('.shortcut-hint'),
   bdLabels: document.querySelectorAll('.result-breakdown .bd-label'),
   drawerBackdrop: document.getElementById('drawerBackdrop'),
@@ -6711,6 +7052,9 @@ const audio = new AudioEngine({
   onFileProgress(pct, currentSec, totalSec) {
     el.progressFill.style.width = `${pct.toFixed(1)}%`;
     el.segmentInfo.textContent = `${formatClock(currentSec)} / ${formatClock(totalSec)}`;
+  },
+  onError(msg) {
+    el.nowPlayingLabel.textContent = msg;
   }
 });
 
@@ -6874,6 +7218,10 @@ function renderActiveModule() {
   if (state.activeModule === 'listening') {
     el.btnSubmitExam.disabled = state.submitted;
     el.btnSubmitExam.textContent = state.submitted ? '已交卷评分' : '交卷并查看解析';
+    if (el.btnMobileSubmit) {
+      el.btnMobileSubmit.disabled = state.submitted;
+      el.btnMobileSubmit.textContent = state.submitted ? '已交卷评分' : '交卷并查看解析';
+    }
     if (el.shortcutHint) {
       el.shortcutHint.innerHTML = '快捷键：<kbd>Space</kbd> 播放/暂停 · <kbd>A</kbd>-<kbd>D</kbd> 选答案 · <kbd>←</kbd><kbd>→</kbd> 切题';
     }
@@ -6883,6 +7231,10 @@ function renderActiveModule() {
   } else {
     el.btnSubmitExam.disabled = state.writtenSubmitted;
     el.btnSubmitExam.textContent = state.writtenSubmitted ? '已交卷评分' : '交卷并查看解析';
+    if (el.btnMobileSubmit) {
+      el.btnMobileSubmit.disabled = state.writtenSubmitted;
+      el.btnMobileSubmit.textContent = state.writtenSubmitted ? '已交卷评分' : '交卷并查看解析';
+    }
     if (el.shortcutHint) {
       el.shortcutHint.textContent = '提示：作答内容自动保存至本地，交卷后解锁范文与参考译文';
     }
@@ -7336,6 +7688,9 @@ function renderSheet() {
   const answeredCount = allQ.filter((q) => Boolean(answers[q.id])).length;
 
   el.sheetProgress.textContent = `${answeredCount} / ${allQ.length}`;
+  if (el.mobileSheetProgress) {
+    el.mobileSheetProgress.textContent = `答题卡 ${answeredCount} / ${allQ.length}`;
+  }
 
   el.sheetGrid.innerHTML = paper.sections
     .map((sec) => {
@@ -7374,6 +7729,9 @@ function renderWrittenSheet() {
   ];
   const answeredReading = allReadingQ.filter((q) => Boolean(wState.reading[q.id])).length;
   el.sheetProgress.textContent = `阅读 ${answeredReading} / 30`;
+  if (el.mobileSheetProgress) {
+    el.mobileSheetProgress.textContent = `答题卡 ${answeredReading} / 30`;
+  }
 
   const makeBubbles = (qs) =>
     qs
@@ -7500,6 +7858,10 @@ function submitExam() {
 
   el.btnSubmitExam.disabled = true;
   el.btnSubmitExam.textContent = '已交卷评分';
+  if (el.btnMobileSubmit) {
+    el.btnMobileSubmit.disabled = true;
+    el.btnMobileSubmit.textContent = '已交卷评分';
+  }
 
   const map = new Map(state.mistakes.map((m) => [m.key, m]));
   newMistakes.forEach((m) => map.set(m.key, m));
@@ -7595,6 +7957,10 @@ function submitWrittenExam() {
 
   el.btnSubmitExam.disabled = true;
   el.btnSubmitExam.textContent = '已交卷评分';
+  if (el.btnMobileSubmit) {
+    el.btnMobileSubmit.disabled = true;
+    el.btnMobileSubmit.textContent = '已交卷评分';
+  }
 
   const map = new Map(state.mistakes.map((m) => [m.key, m]));
   newMistakes.forEach((m) => map.set(m.key, m));
@@ -7834,6 +8200,14 @@ el.sheetGrid.addEventListener('click', (e) => {
 });
 
 el.btnSubmitExam.addEventListener('click', submitExam);
+if (el.btnMobileSubmit) {
+  el.btnMobileSubmit.addEventListener('click', submitExam);
+}
+if (el.btnMobileSheet) {
+  el.btnMobileSheet.addEventListener('click', () => {
+    el.sheetColumn?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 el.btnResetExam.addEventListener('click', () => {
   if (window.confirm('确定清空当前试卷的作答记录吗？')) {
     resetCurrentPaper();
