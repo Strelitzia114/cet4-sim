@@ -1499,7 +1499,7 @@ kbd {
 
   .match-letters-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
 
@@ -1687,7 +1687,7 @@ kbd {
 
   .match-letters-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
 
@@ -1727,7 +1727,7 @@ kbd {
           </div>
           <div class="brand-text">
             <span class="brand-title">CET-4 四级模拟考场</span>
-            <span class="brand-sub">大学英语四级历年真题与全真模拟系统</span>
+            <span class="brand-sub">大学英语四级全真模拟训练系统（支持考场模拟 & 精听精练）</span>
           </div>
         </div>
 
@@ -5131,7 +5131,9 @@ Because they cost less to maintain, cities can build dozens of them on vacant lo
       { label: 'E', text: 'Still, operating cross-border night trains remains complex because neighboring countries use different signaling systems and electrical voltages.' },
       { label: 'F', text: 'Unlike daytime trains, sleeper cars generate revenue only once every twenty-four hours, making ticket pricing a delicate balancing act for rail companies.' },
       { label: 'G', text: 'To keep fares competitive, several national governments have reduced track-access fees for international overnight routes.' },
-      { label: 'H', text: 'Meanwhile, digital booking platforms now allow passengers to reserve multi-country rail passes in a single transaction instead of juggling separate websites.' }
+      { label: 'H', text: 'Meanwhile, digital booking platforms now allow passengers to reserve multi-country rail passes in a single transaction instead of juggling separate websites.' },
+      { label: 'I', text: 'Safety regulators also require bilingual crew training and updated emergency braking checks whenever carriages cross into mountainous Alpine tunnels.' },
+      { label: 'J', text: 'Despite these operational hurdles, rail manufacturers report a growing backlog of sleeper-car orders scheduled for delivery over the next five years.' }
     ],
     questions: [
       { id: 36, text: 'Environmental concerns motivate many travelers to choose sleeper rail over short-distance flights.', answer: 'C', analysis: '同义转述：climate awareness 对应 environmental concerns，one-tenth the carbon footprint 对应避免短途航班的环保动机，对应C段。' },
@@ -7302,6 +7304,9 @@ function renderActiveModule() {
   el.btnOnlyMistakes.textContent = '只看错题';
 
   if (state.activeModule === 'listening') {
+    const locked = state.mode === 'exam' && !state.submitted;
+    el.speedSelect.disabled = locked;
+    el.progressTrack.style.cursor = locked ? 'not-allowed' : 'pointer';
     el.btnSubmitExam.disabled = state.submitted;
     el.btnSubmitExam.textContent = state.submitted ? '已交卷评分' : '交卷并查看解析';
     if (el.btnMobileSubmit) {
@@ -7335,6 +7340,9 @@ function setMode(mode) {
   el.btnModePractice.classList.toggle('active', mode === 'practice');
   updateTimerUI();
   if (state.activeModule === 'listening') {
+    const locked = state.mode === 'exam' && !state.submitted;
+    el.speedSelect.disabled = locked;
+    el.progressTrack.style.cursor = locked ? 'not-allowed' : 'pointer';
     renderLiveTranscript();
     renderQuestions();
   } else {
@@ -7482,13 +7490,18 @@ function renderQuestions() {
             })
             .join('');
 
+          const allowSegmentPlay = state.mode === 'practice' || state.submitted;
           return `
             <div class="group-banner">
               <span class="group-title">${escapeHTML(grp.title)}</span>
-              <button type="button" class="btn-play-segment" data-play-group="${grp.id}">
+              ${
+                allowSegmentPlay
+                  ? `<button type="button" class="btn-play-segment" data-play-group="${grp.id}">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 播放本段
-              </button>
+              </button>`
+                  : '<span style="font-size:12px; color:var(--ink-muted);">考场模式 · 连贯播放</span>'
+              }
             </div>
             ${qCards}
           `;
@@ -7886,11 +7899,21 @@ function submitExam() {
   const unanswered = allQ.filter((q) => !answers[q.id]).length;
 
   if (unanswered > 0) {
-    const ok = window.confirm(`还有 ${unanswered} 道题未作答，确定现在交卷评分吗？`);
-    if (!ok) return;
+    showConfirmDialog(`还有 ${unanswered} 道题未作答，确定现在交卷评分吗？`, doSubmitListening);
+    return;
   }
+  doSubmitListening();
+}
+
+function doSubmitListening() {
+  if (state.submitted) return;
+  const paper = getCurrentPaper();
+  const answers = getPaperAnswers();
+  const allQ = allQuestionsOfPaper(paper);
 
   state.submitted = true;
+  el.speedSelect.disabled = false;
+  el.progressTrack.style.cursor = 'pointer';
   stopTimer();
   audio.pause();
 
@@ -7986,9 +8009,23 @@ function submitWrittenExam() {
 
   const unanswered = allReadingQ.filter((q) => !wState.reading[q.id]).length;
   if (unanswered > 0) {
-    const ok = window.confirm(`阅读部分还有 ${unanswered} 道题未作答，确定现在交卷评分并查看范文与参考译文吗？`);
-    if (!ok) return;
+    showConfirmDialog(`阅读部分还有 ${unanswered} 道题未作答，确定现在交卷评分并查看范文与参考译文吗？`, doSubmitWritten);
+    return;
   }
+  doSubmitWritten();
+}
+
+function doSubmitWritten() {
+  if (state.writtenSubmitted) return;
+  const paper = getCurrentPaper();
+  const wp = getCurrentWrittenPaper();
+  const wState = getWrittenState();
+
+  const allReadingQ = [
+    ...wp.readingA.questions.map((q) => ({ ...q, sec: 'A', label: `选词填空 (${wp.readingA.wordBank[q.answer]})` })),
+    ...wp.readingB.questions.map((q) => ({ ...q, sec: 'B', label: q.text })),
+    ...wp.readingC.passages.flatMap((p) => p.questions.map((q) => ({ ...q, sec: 'C', label: q.text })))
+  ];
 
   state.writtenSubmitted = true;
   stopTimer();
@@ -8155,6 +8192,24 @@ function scrollToQuestion(qId) {
   renderQuestions();
 }
 
+function showConfirmDialog(message, onConfirm) {
+  el.modalTitle.textContent = '确认操作';
+  el.modalBody.innerHTML = `
+    <p style="margin:0 0 16px; font-size:15px; line-height:1.6;">${escapeHTML(message)}</p>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button type="button" class="btn-secondary" id="confirmCancelBtn" style="width:auto;">取消</button>
+      <button type="button" class="btn-primary" id="confirmOkBtn" style="width:auto;">确认交卷</button>
+    </div>
+  `;
+  el.drawerBackdrop.hidden = false;
+  document.getElementById('confirmCancelBtn')?.addEventListener('click', () => {
+    el.drawerBackdrop.hidden = true;
+  });
+  document.getElementById('confirmOkBtn')?.addEventListener('click', () => {
+    el.drawerBackdrop.hidden = true;
+    onConfirm();
+  });
+}
 function escapeHTML(str) {
   return String(str)
     .replaceAll('&', '&amp;')
@@ -8182,6 +8237,7 @@ el.customAudioInput.addEventListener('change', (e) => {
 });
 
 el.progressTrack.addEventListener('click', (e) => {
+  if (state.mode === 'exam' && !state.submitted) return;
   const rect = el.progressTrack.getBoundingClientRect();
   const pct = ((e.clientX - rect.left) / rect.width) * 100;
   audio.seekPercent(pct);
@@ -8324,9 +8380,7 @@ el.modalBody.addEventListener('click', (e) => {
   }
 });
 el.btnResetExam.addEventListener('click', () => {
-  if (window.confirm('确定清空当前试卷的作答记录吗？')) {
-    resetCurrentPaper();
-  }
+  showConfirmDialog('确定清空当前试卷的作答记录吗？', resetCurrentPaper);
 });
 el.btnRetryPaper.addEventListener('click', resetCurrentPaper);
 el.btnOnlyMistakes.addEventListener('click', () => {
