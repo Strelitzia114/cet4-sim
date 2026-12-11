@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CET-4 英语四级听力真题模拟考场</title>
+  <title>CET-4 英语四级全真模拟考场</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1866,15 +1866,15 @@ kbd {
         <section class="written-console" id="writtenConsole" aria-label="笔试控制台" hidden>
           <div class="written-console-top">
             <div class="console-meta">
-              <span class="paper-badge" id="writtenPaperTag">2024年6月 第一套</span>
-              <span class="now-playing-label">笔试部分 · 写作 + 阅读理解 + 翻译</span>
+              <span class="paper-badge" id="writtenPaperTag">2026年6月 模拟卷</span>
+              <span class="now-playing-label" id="writtenStageLabel">分段计时 · 写作30 / 阅读40 / 翻译30分</span>
             </div>
             <div class="exam-timer" id="writtenTimerWrap">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              <span id="writtenTimerText" class="tabular-nums">95:00</span>
+              <span id="writtenTimerText" class="tabular-nums">写作 30:00</span>
             </div>
           </div>
           <div class="written-nav-tabs" role="navigation" aria-label="笔试分部分跳转">
@@ -2005,27 +2005,27 @@ const paper202606 = {
           questions: [
             {
               id: 1,
-              questionText: 'How do students return the used smart containers?',
+              questionText: 'What is required of students after they finish using the smart containers?',
               options: [
-                'By washing them and handing them to cashiers.',
-                'By dropping them into automated collection bins.',
-                'By leaving them on dining hall tables.',
-                'By mailing them back to the supplier.'
+                'Hand them back to canteen cashiers within two hours.',
+                'Place them into designated collection machines within two days.',
+                'Wash them thoroughly before leaving the dining hall.',
+                'Scan their ID cards again when disposing of leftovers.'
               ],
               answer: 'B',
-              analysis: '新闻提到 drop the used boxes into automated collection bins，投入自动回收箱，选B。'
+              analysis: '原文 forty-eight hours 同义替换为 two days，automated collection bins 同义替换为 designated collection machines；A/C/D 均为利用原文词汇（cashiers, dining hall, ID cards）设置的干扰项，选B。'
             },
             {
               id: 2,
-              questionText: 'What did the program achieve in its first semester?',
+              questionText: 'What impact did the campus initiative have in its initial term?',
               options: [
-                'It reduced canteen food prices by 12 percent.',
-                'It eliminated waiting lines during lunch.',
-                'It kept over 120,000 disposable boxes out of landfills.',
-                'It doubled student attendance at campus canteens.'
+                'It cut canteen operating expenses significantly.',
+                'It curbed disposable packaging waste substantially.',
+                'It shortened student waiting times at lunch.',
+                'It encouraged more students to dine on campus.'
               ],
-              answer: 'C',
-              analysis: '新闻结尾指出 prevented more than 120,000 disposable boxes from entering landfills，选C。'
+              answer: 'B',
+              analysis: '原文 prevented more than 120,000 disposable boxes from entering landfills 同义改写为 curbed disposable packaging waste substantially（大幅减少一次性包装垃圾），选B。'
             }
           ]
         },
@@ -2041,15 +2041,15 @@ const paper202606 = {
           questions: [
             {
               id: 3,
-              questionText: 'Why can the distant planet not support liquid oceans on its surface?',
+              questionText: 'What does the discovery of water-vapor signals help scientists do?',
               options: [
-                'Its gravity is too weak to hold water.',
-                'It orbits too close to its star.',
-                'Its surface is covered by thick ice.',
-                'It lacks a protective magnetic field.'
+                'Prove that liquid oceans exist on the distant world.',
+                'Improve theoretical models of small-planet atmospheres.',
+                'Locate new sites for desert radio telescopes.',
+                'Predict when orbiting telescopes should be replaced.'
               ],
               answer: 'B',
-              analysis: '新闻提到 orbits too close to its star to support liquid oceans，选B。'
+              analysis: '原文 refine atmospheric models for smaller worlds 同义替换为 improve theoretical models of small-planet atmospheres，A 项与原文 too close to support liquid oceans 矛盾，选B。'
             },
             {
               id: 4,
@@ -2090,15 +2090,15 @@ const paper202606 = {
             },
             {
               id: 6,
-              questionText: 'What do captains say about the electric motors?',
+              questionText: 'What makes the new electric ferries attractive to passengers on deck?',
               options: [
-                'They require frequent battery swaps.',
-                'They run almost silently.',
-                'They double the crossing speed.',
-                'They perform poorly in winter storms.'
+                'Their crossings take half the usual travel time.',
+                'They minimize engine noise during voyages.',
+                'They feature automated ticket-scanning gates.',
+                'They operate smoothly even in severe winter storms.'
               ],
               answer: 'B',
-              analysis: '船长指出电动马达几乎静音运行（run nearly silently），选B。'
+              analysis: '原文 run nearly silently, allowing passengers... to hear seabirds and waves instead of engine roar 归纳为 minimize engine noise during voyages，选B。'
             },
             {
               id: 7,
@@ -2150,15 +2150,15 @@ const paper202606 = {
             },
             {
               id: 9,
-              questionText: 'What did the organizer ask participants to do beforehand?',
+              questionText: 'What preparation are workshop attendees expected to complete in advance?',
               options: [
-                'Pay a small materials fee.',
-                'Read two research articles.',
-                'Install a free code editor.',
-                'Form teams of three students.'
+                'Submit a chemistry lab report beforehand.',
+                'Configure the required software on their laptops.',
+                'Pay a refundable seat deposit on the portal.',
+                'Form study pairs prior to Friday afternoon.'
               ],
-              answer: 'C',
-              analysis: '玛雅提到组织者发邮件要求提前安装免费代码编辑器（install a free code editor），选C。'
+              answer: 'B',
+              analysis: '原文 install a free code editor beforehand so we don’t waste time on setup 同义改写为 configure the required software，选B。'
             },
             {
               id: 10,
@@ -2227,15 +2227,15 @@ const paper202606 = {
             },
             {
               id: 14,
-              questionText: 'What solution does the man choose?',
+              questionText: 'What can be inferred about the man’s attitude toward the exchange terms?',
               options: [
-                'A full cash refund.',
-                'Store credit for another brand.',
-                'A brand-new replacement.',
-                'A free repair service.'
+                'He insists on receiving cash rather than a new item.',
+                'He accepts a replacement provided it works properly.',
+                'He doubts the store stockroom has the same model.',
+                'He plans to switch to a wired keyboard instead.'
               ],
-              answer: 'C',
-              analysis: '男士选择换新（A replacement is fine），选C。'
+              answer: 'B',
+              analysis: '推理题：男士说 A replacement is fine, as long as we can test it briefly at the counter，说明他同意换新但前提是确认新键盘正常，选B。'
             },
             {
               id: 15,
@@ -2295,15 +2295,15 @@ const paper202606 = {
             },
             {
               id: 18,
-              questionText: 'What do doctors recommend doing within an hour of waking?',
+              questionText: 'Why do doctors advise going outdoors even on overcast winter mornings?',
               options: [
-                'Turning on brighter ceiling lamps.',
-                'Taking a fifteen-minute walk outdoors.',
-                'Drinking two cups of black coffee.',
-                'Taking a short morning nap.'
+                'Cold air stimulates faster walking speeds.',
+                'Natural daylight still outperforms indoor lighting.',
+                'Cloudy skies prevent harmful ultraviolet rays.',
+                'Outdoor exercise eliminates the need for sleep.'
               ],
               answer: 'B',
-              analysis: '结尾建议醒来一小时内到户外快走15分钟，选B。'
+              analysis: '因果推断题：原文指出 even on cloudy days, natural outdoor light is far brighter than indoor office bulbs，同义改写为 outperforms indoor lighting，选B。'
             }
           ]
         },
@@ -2369,15 +2369,15 @@ const paper202606 = {
           questions: [
             {
               id: 22,
-              questionText: 'What is the "illusion of competence" caused by passive rereading?',
+              questionText: 'What does the author imply about passive rereading as a study method?',
               options: [
-                'Forgetting exam dates due to overconfidence.',
-                'Assuming you know material simply because it looks familiar.',
-                'Reading too fast to understand key terms.',
-                'Memorizing page numbers instead of concepts.'
+                'It is useful only when combined with group discussions.',
+                'It creates false confidence by making content seem familiar.',
+                'It saves time for students who already master the basics.',
+                'It works better for delayed tests than immediate quizzes.'
               ],
               answer: 'B',
-              analysis: '短文解释能力错觉是指材料看着眼熟就以为自己已经掌握了，选B。'
+              analysis: '语义推断题：原文 illusion of competence — the material looks familiar, so you assume you know it 对应 false confidence（虚假的自信），选B。'
             },
             {
               id: 23,
@@ -2446,15 +2446,15 @@ const paper202512 = {
           questions: [
             {
               id: 1,
-              questionText: 'Why did the library network eliminate overdue fines for youth books?',
+              questionText: 'Why did the Canadian library network drop overdue fines on youth books?',
               options: [
-                'To reduce administrative paperwork for cashiers.',
-                'Because late fees discouraged lower-income families from visiting.',
-                'To compete with online e-book subscription apps.',
-                'Because few books were ever returned late.'
+                'Processing small cash fines cost more than the books.',
+                'Late penalties deterred low-income households from using libraries.',
+                'Most young readers returned items within a few days anyway.',
+                'Digital subscriptions made physical book lending unnecessary.'
               ],
               answer: 'B',
-              analysis: '新闻提到滞纳金阻碍低收入家庭还书或光顾图书馆，选B。'
+              analysis: '同义替换：late fees 对应 late penalties，discouraged lower-income families from visiting 对应 deterred low-income households，选B。'
             },
             {
               id: 2,
@@ -2482,15 +2482,15 @@ const paper202512 = {
           questions: [
             {
               id: 3,
-              questionText: 'How does the bicycle highway stay free of frost and light snow?',
+              questionText: 'What advantage does the heated bicycle highway offer in winter?',
               options: [
-                'Workers sweep it every morning at dawn.',
-                'Geothermal pipes beneath the path melt ice automatically.',
-                'Special salt-spraying drones patrol the route.',
-                'Heated glass roofs cover the entire lane.'
+                'It clears frost automatically without damaging road salt.',
+                'It runs underground to shield cyclists from freezing winds.',
+                'It generates electricity for nearby suburban streetlights.',
+                'It allows cars and bicycles to share the same heated lane.'
               ],
-              answer: 'B',
-              analysis: '新闻说明路面下的地热管道（geothermal pipes）自动融化薄霜和小雪，选B。'
+              answer: 'A',
+              analysis: '同义改写：without corrosive road salt 对应 without damaging road salt，melt thin frost automatically 对应 clears frost automatically，选A。'
             },
             {
               id: 4,
@@ -2519,15 +2519,15 @@ const paper202512 = {
           questions: [
             {
               id: 5,
-              questionText: 'Why did divers wear dark masks while caring for the orphaned otters?',
+              questionText: 'Why did divers wear dark masks when feeding the rescued sea otters?',
               options: [
-                'To protect themselves from cold ocean water.',
-                'To prevent the otters from becoming overly tame.',
-                'To film underwater training videos clearly.',
-                'To shield their eyes from bright tank lights.'
+                'To keep the animals from growing overly attached to humans.',
+                'To protect their faces from cold coastal currents.',
+                'To prevent underwater camera lights from scaring the pups.',
+                'To help the otters recognize trained marine biologists.'
               ],
-              answer: 'B',
-              analysis: '新闻说明戴深色面罩是为了防止海獭变得过于温顺（would not become overly tame），选B。'
+              answer: 'A',
+              analysis: '同义改写：would not become overly tame 对应 keep the animals from growing overly attached to humans（避免过度依赖人类/温顺），选A。'
             },
             {
               id: 6,
@@ -2712,15 +2712,15 @@ const paper202512 = {
           questions: [
             {
               id: 16,
-              questionText: 'What is "negativity bias" according to psychologists?',
+              questionText: 'What does the passage imply about "negativity bias" in modern life?',
               options: [
-                'Forgetting unpleasant events within hours.',
-                'Giving more mental weight to negative events than positive ones.',
-                'Avoiding challenging tasks at work.',
-                'Blaming others for personal mistakes.'
+                'It helps office workers avoid repeating major errors.',
+                'An ancient survival instinct now causes unnecessary rumination.',
+                'Sincere compliments usually erase critical remarks within days.',
+                'Keeping a journal can completely eliminate workplace stress.'
               ],
               answer: 'B',
-              analysis: '短文开头及第二段指出消极偏差是负面评价比正面赞美更容易占据大脑注意，选B。'
+              analysis: '主旨推断：远古生存本能（early humans survive dangerous environments）在现代导致对小失误耿耿于怀（unnecessary rumination），选B。'
             },
             {
               id: 17,
@@ -3306,8 +3306,8 @@ const paper202506 = {
 
 const paper202406 = {
   id: '2024-06-set1',
-  title: '2024年6月 大学英语四级听力真题（第一套）',
-  shortTitle: '2024年6月 第一套',
+  title: '2024年6月 大学英语四级全真模拟卷（第一套）',
+  shortTitle: '2024年6月 模拟卷',
   year: 2024,
   month: 6,
   sections: [
@@ -3747,8 +3747,8 @@ const paper202406 = {
 
 const paper202312 = {
   id: '2023-12-set1',
-  title: '2023年12月 大学英语四级听力真题（第一套）',
-  shortTitle: '2023年12月 第一套',
+  title: '2023年12月 大学英语四级全真模拟卷（第一套）',
+  shortTitle: '2023年12月 模拟卷',
   year: 2023,
   month: 12,
   sections: [
@@ -4188,8 +4188,8 @@ const paper202312 = {
 
 const paper202306 = {
   id: '2023-06-set1',
-  title: '2023年6月 大学英语四级听力真题（第一套）',
-  shortTitle: '2023年6月 第一套',
+  title: '2023年6月 大学英语四级全真模拟卷（第一套）',
+  shortTitle: '2023年6月 模拟卷',
   year: 2023,
   month: 6,
   sections: [
@@ -4629,8 +4629,8 @@ const paper202306 = {
 
 const paper202212 = {
   id: '2022-12-set1',
-  title: '2022年12月 大学英语四级听力真题（第一套）',
-  shortTitle: '2022年12月 第一套',
+  title: '2022年12月 大学英语四级全真模拟卷（第一套）',
+  shortTitle: '2022年12月 模拟卷',
   year: 2022,
   month: 12,
   sections: [
@@ -5134,16 +5134,16 @@ Because they cost less to maintain, cities can build dozens of them on vacant lo
       { label: 'H', text: 'Meanwhile, digital booking platforms now allow passengers to reserve multi-country rail passes in a single transaction instead of juggling separate websites.' }
     ],
     questions: [
-      { id: 36, text: 'An overnight train trip produces far fewer carbon emissions than a short flight.', answer: 'C', analysis: 'C段提到碳排放约为同路线短途航班的十分之一。' },
-      { id: 37, text: 'Modern sleeper carriages include soundproof walls and personal charging outlets.', answer: 'D', analysis: 'D段列举了隔音墙、阅读灯和USB接口等新设施。' },
-      { label: '38', id: 38, text: 'Different national rail signaling standards complicate cross-border night routes.', answer: 'E', analysis: 'E段指出邻国使用不同的信号系统和电压。' },
-      { id: 39, text: 'Several governments lowered track-access charges to help keep night train tickets affordable.', answer: 'G', analysis: 'G段提到政府降低跨国夜间线路的路轨使用费。' },
-      { id: 40, text: 'Passengers like waking up at their destination in time for morning business.', answer: 'B', analysis: 'B段描写睡一觉早上醒来即可参加上午会议。' },
-      { id: 41, text: 'Cheap air travel had previously caused overnight trains to decline for decades.', answer: 'A', analysis: 'A段提到此前数十年被廉价航空抢走客源。' },
-      { id: 42, text: 'Because sleeper cars make only one trip per day, pricing tickets profitably is tricky.', answer: 'F', analysis: 'F段指出卧铺车每24小时只创收一次，定价需要精细平衡。' },
-      { id: 43, text: 'Updated online platforms let travelers book cross-border rail journeys in one checkout.', answer: 'H', analysis: 'H段提到数字平台支持一次交易预订多国车票。' },
-      { id: 44, text: 'Upper-tier sleeper cabins even offer small private showers inside.', answer: 'D', analysis: 'D段提到高级包厢配有紧凑型独立淋浴间。' },
-      { id: 45, text: 'Travelers no longer have to switch between multiple national websites to buy passes.', answer: 'H', analysis: 'H段提到无需在多个网站间切换预订。' }
+      { id: 36, text: 'Environmental concerns motivate many travelers to choose sleeper rail over short-distance flights.', answer: 'C', analysis: '同义转述：climate awareness 对应 environmental concerns，one-tenth the carbon footprint 对应避免短途航班的环保动机，对应C段。' },
+      { id: 37, text: 'Upgraded sleeping compartments now offer acoustic insulation and private charging access.', answer: 'D', analysis: '同义转述：soundproof walls 对应 acoustic insulation，USB outlets 对应 private charging access，对应D段。' },
+      { id: 38, text: 'Technical incompatibility across national rail networks complicates international overnight services.', answer: 'E', analysis: '同义转述：different signaling systems and electrical voltages 概括为 technical incompatibility，对应E段。' },
+      { id: 39, text: 'Public subsidies on track usage help rail operators keep overnight fares competitive.', answer: 'G', analysis: '同义转述：reduced track-access fees by national governments 对应 public subsidies on track usage，对应G段。' },
+      { id: 40, text: 'Overnight rail appeals to business travelers who value arriving rested for early schedules.', answer: 'B', analysis: '同义转述：ready for a morning meeting 对应 arriving rested for early schedules，对应B段。' },
+      { id: 41, text: 'Competition from low-cost air carriers had long pushed overnight trains out of favor.', answer: 'A', analysis: '同义转述：budget airlines 对应 low-cost air carriers，对应A段。' },
+      { id: 42, text: 'Low daily asset utilization forces rail operators to price sleeper tickets carefully.', answer: 'F', analysis: '同义转述：generate revenue only once every 24 hours 概括为 low daily asset utilization，对应F段。' },
+      { id: 43, text: 'Streamlined reservation systems now enable single-checkout booking across multiple countries.', answer: 'H', analysis: '同义转述：reserve multi-country rail passes in a single transaction 对应 single-checkout booking，对应H段。' },
+      { id: 44, text: 'High-end overnight cabins have begun incorporating private washing facilities.', answer: 'D', analysis: '同义转述：en-suite showers in premium cabins 对应 private washing facilities，对应D段。' },
+      { id: 45, text: 'Travelers no longer need to coordinate separate national portals when planning cross-border rail trips.', answer: 'H', analysis: '同义转述：instead of juggling separate websites 对应 no longer need to coordinate separate national portals，对应H段。' }
     ]
   },
   readingC: {
@@ -5159,15 +5159,15 @@ Because they cost less to maintain, cities can build dozens of them on vacant lo
         questions: [
           {
             id: 46,
-            text: 'Where did the popular 10,000-step daily goal originally come from?',
+            text: 'What does the author reveal about the 10,000-step fitness rule?',
             options: [
-              'A modern university heart study.',
-              'A 1964 marketing slogan for a Japanese pedometer.',
-              'An Olympic marathon training manual.',
-              'A smartphone fitness app update.'
+              'It was established by sports doctors ahead of the 1964 Olympics.',
+              'It began as a commercial promotion rather than a clinical finding.',
+              'It was proven inaccurate by early Japanese pedometer makers.',
+              'It applies primarily to athletes preparing for marathons.'
             ],
             answer: 'B',
-            analysis: '第一段指出一万步起源于1964年东京奥运会前一款日本计步器的广告口号，选B。'
+            analysis: '细节推断题：第一段指出该数字并非源自医学实验室，而是1964年日本计步器的营销口号（commercial promotion），A项张冠李戴，选B。'
           },
           {
             id: 47,
@@ -5183,15 +5183,15 @@ Because they cost less to maintain, cities can build dozens of them on vacant lo
           },
           {
             id: 48,
-            text: 'What do researchers say about sitting at a desk all day?',
+            text: 'What can be inferred from paragraph three about countering a sedentary workday?',
             options: [
-              'One evening jog completely erases its harm.',
-              'Breaking it up with brief hourly walks improves circulation.',
-              'Standing desks are unnecessary for office workers.',
-              'Only weekend sports matter for heart health.'
+              'A single intense evening run offsets eight hours of sitting.',
+              'Frequent brief movement beats compensating all at once.',
+              'Standing desks are more effective than hourly walks.',
+              'Office workers should avoid vigorous exercise after work.'
             ],
             answer: 'B',
-            analysis: '第三段指出每小时起身走动三分钟比久坐后晚上猛跑一次更能改善循环，选B。'
+            analysis: '推理判断题：第三段对比了每小时走动3分钟与久坐后晚上猛跑一次，说明分散的短暂活动优于一次性集中补偿，选B。'
           },
           {
             id: 49,
@@ -5350,11 +5350,11 @@ Using {{32}} imaging tools, scientists can now read faded handwriting without to
       { label: 'H', text: 'For dense textbooks full of charts and equations, printed or screen reading remains irreplaceable, while audio shines brightest for storytelling and reflection.' }
     ],
     questions: [
-      { id: 36, text: 'Listeners can enjoy books during commutes without looking at a screen.', answer: 'B', analysis: 'B段指出通勤者无需盯着亮屏即可听传记或语言课。' },
-      { id: 37, text: 'Listening at speeds faster than double pace can hurt understanding of complex ideas.', answer: 'F', analysis: 'F段警告超过2.0倍速会显著降低对复杂论证的理解。' },
-      { id: 38, text: 'Library checkouts of digital audiobooks have grown threefold over five years.', answer: 'D', analysis: 'D段提到数字有声书借阅量在五年内翻了三倍。' },
-      { id: 39, text: 'Hearing a book while reading along on paper helps second-language learners.', answer: 'E', analysis: 'E段说明边听边看纸质文本能增强二语学习者的阅读信心。' },
-      { id: 40, text: 'Printed pages are still much better than audio for textbooks with charts and formulas.', answer: 'H', analysis: 'H段指出包含图表和公式的密集教材仍离不开纸质或屏幕阅读。' },
+      { id: 36, text: 'Spoken audio lets travelers absorb content without straining their eyes on a display.', answer: 'B', analysis: '同义转述：without staring at a bright phone screen 对应 without straining their eyes on a display，对应B段。' },
+      { id: 37, text: 'Excessively fast playback speeds impair the listener’s grasp of intricate reasoning.', answer: 'F', analysis: '同义转述：above 2.0x 对应 excessively fast，comprehension of complex arguments drops sharply 对应 impair grasp of intricate reasoning，对应F段。' },
+      { id: 38, text: 'Public lending of digital spoken books has surged dramatically in recent years.', answer: 'D', analysis: '同义转述：tripled in five years 对应 surged dramatically，对应D段。' },
+      { id: 39, text: 'Pairing audio narration with printed pages supports non-native language acquisition.', answer: 'E', analysis: '同义转述：tackling a second language 对应 non-native language acquisition，对应E段。' },
+      { id: 40, text: 'Visual formats remain indispensable when studying technical diagrams and formulas.', answer: 'H', analysis: '同义转述：charts and equations 对应 technical diagrams and formulas，对应H段。' },
       { id: 41, text: 'Spoken-word audio used to be popular mainly among long-distance truckers.', answer: 'A', analysis: 'A段提到曾主要局限于长途卡车司机。' },
       { id: 42, text: 'Full-cast recordings use sound effects and pacing to make stories more vivid.', answer: 'C', analysis: 'C段提到全阵容录制配以微妙音效和节奏变化。' },
       { id: 43, text: 'Audio does not let listeners glance backward easily without pressing rewind.', answer: 'G', analysis: 'G段对比视觉阅读可回看，而音频只能按倒退键。' },
@@ -5457,15 +5457,15 @@ Using {{32}} imaging tools, scientists can now read faded handwriting without to
           },
           {
             id: 52,
-            text: 'What does a "Best Before" label actually indicate?',
+            text: 'What distinguishes a "Best Before" date from a "Use By" date?',
             options: [
-              'The exact day food becomes toxic.',
-              'Peak flavor and texture quality.',
-              'The date the item left the farm.',
-              'When plastic packaging starts breaking down.'
+              '"Best Before" indicates when food becomes unsafe to consume.',
+              '"Best Before" reflects optimal taste rather than safety.',
+              '"Use By" applies primarily to canned beans and dry pasta.',
+              '"Use By" is optional for unpasteurized dairy products.'
             ],
             answer: 'B',
-            analysis: '第二段说明 Best Before 衡量的是最佳风味和口感（peak flavor and texture），而非食品安全，选B。'
+            analysis: '对比推断题：第二段指出 Best Before 衡量最佳风味与口感（peak flavor and texture），而非食品安全，选B。'
           },
           {
             id: 53,
@@ -7025,7 +7025,8 @@ const state = {
   mistakes: loadJSON(STORAGE_KEYS.MISTAKES, []),
   history: loadJSON(STORAGE_KEYS.HISTORY, []),
   timerSeconds: 25 * 60,
-  writtenTimerSeconds: 95 * 60,
+  writtenStage: 'writing', // 'writing' | 'reading' | 'translation'
+  writtenTimers: { writing: 30 * 60, reading: 40 * 60, translation: 30 * 60 },
   timerInterval: null
 };
 
@@ -7202,11 +7203,20 @@ function startTimer() {
       } else {
         stopTimer();
       }
-    } else if (state.writtenTimerSeconds > 0) {
-      state.writtenTimerSeconds -= 1;
-      updateTimerUI();
     } else {
-      stopTimer();
+      const stage = state.writtenStage;
+      if (state.writtenTimers[stage] > 0) {
+        state.writtenTimers[stage] -= 1;
+        updateTimerUI();
+      } else if (stage === 'writing') {
+        state.writtenStage = 'reading';
+        updateTimerUI();
+      } else if (stage === 'reading') {
+        state.writtenStage = 'translation';
+        updateTimerUI();
+      } else {
+        stopTimer();
+      }
     }
   }, 1000);
 }
@@ -7221,7 +7231,8 @@ function stopTimer() {
 function resetTimer() {
   stopTimer();
   state.timerSeconds = 25 * 60;
-  state.writtenTimerSeconds = 95 * 60;
+  state.writtenStage = 'writing';
+  state.writtenTimers = { writing: 30 * 60, reading: 40 * 60, translation: 30 * 60 };
   updateTimerUI();
 }
 
@@ -7230,9 +7241,11 @@ function updateTimerUI() {
   el.examTimerText.textContent = formatClock(state.timerSeconds);
   el.examTimerWrap.classList.toggle('warning', state.timerSeconds <= 180);
 
+  const stageLabels = { writing: '写作', reading: '阅读', translation: '翻译' };
+  const secLeft = state.writtenTimers[state.writtenStage];
   el.writtenTimerWrap.hidden = state.mode !== 'exam';
-  el.writtenTimerText.textContent = formatClock(state.writtenTimerSeconds);
-  el.writtenTimerWrap.classList.toggle('warning', state.writtenTimerSeconds <= 300);
+  el.writtenTimerText.textContent = `${stageLabels[state.writtenStage]} ${formatClock(secLeft)}`;
+  el.writtenTimerWrap.classList.toggle('warning', secLeft <= 300);
 }
 
 function initPaperSelector() {
@@ -8185,7 +8198,12 @@ document.querySelectorAll('.jump-chip').forEach((btn) => {
 
 document.querySelectorAll('.written-tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const secEl = document.getElementById(`wsec-${btn.dataset.wjump}`);
+    const key = btn.dataset.wjump;
+    if (key === 'writing') state.writtenStage = 'writing';
+    else if (key === 'translation') state.writtenStage = 'translation';
+    else state.writtenStage = 'reading';
+    updateTimerUI();
+    const secEl = document.getElementById(`wsec-${key}`);
     if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
